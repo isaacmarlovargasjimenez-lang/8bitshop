@@ -1,0 +1,1165 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@700;900&display=swap');
+
+:root {
+  --bg-color: #050505;
+  --neon-green: #00ff66;
+  --neon-green-dim: rgba(0, 255, 102, 0.4);
+  --cyan: #00ffff;
+  --red: #ff003c;
+  --glass-bg: rgba(0, 15, 5, 0.65);
+  --glass-border: rgba(0, 255, 102, 0.5);
+  --text-white: #ffffff;
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-display: 'Orbitron', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body,
+html {
+  height: 100%;
+  background-color: var(--bg-color);
+  color: var(--neon-green);
+  font-family: var(--font-mono);
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================
+   1. CRT GLOBAL EFFECTS & BACKGROUND
+   ========================================= */
+.crt-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.85) 100%);
+  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+  z-index: 9998;
+}
+
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.3) 50%);
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 9997;
+  animation: scanline-scroll 10s linear infinite;
+}
+
+@keyframes scanline-scroll {
+  0% {
+    background-position: 0 0;
+  }
+
+  100% {
+    background-position: 0 100vh;
+  }
+}
+
+#intro-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0; /* Lo subimos para asegurarnos que el body no lo tape */
+  pointer-events: none;
+}
+
+#intro-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35; /* Suficiente para que se vea pero no distraiga de las tarjetas */
+  /* El filtro se eliminó para mostrar los colores reales de la mascota */
+}
+
+/* =========================================
+   2. TERMINAL FRAME & LAYOUT
+   ========================================= */
+.terminal-frame {
+  position: relative;
+  flex-grow: 1;
+  /* Ocupa el espacio restante después del navbar */
+  margin: 1rem;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 2px solid var(--neon-green-dim);
+  border-radius: 4px;
+  box-shadow: inset 0 0 20px rgba(0, 255, 102, 0.1);
+}
+
+.hero-spacer {
+  flex-grow: 1;
+  /* Pushes bottom hud to the bottom */
+}
+
+/* =========================================
+   3. HUD ELEMENTS (TOP & BOTTOM)
+   ========================================= */
+.nav-hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 999;
+  padding: 1rem 2rem;
+}
+
+/* El nuevo Top Glass para el navbar */
+.top-glass {
+  background: rgba(0, 10, 5, 0.5);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 2px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+}
+
+.hud-box {
+  display: flex;
+  align-items: stretch;
+  border: 2px solid var(--neon-green);
+  padding: 0.5rem;
+  background: rgba(0, 20, 5, 0.8);
+  box-shadow: 0 0 15px rgba(0, 255, 102, 0.2);
+}
+
+.icon-phone {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  line-height: 1;
+  padding-right: 0.5rem;
+  border-right: 2px solid var(--neon-green);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.kanji {
+  font-size: 0.8rem;
+  font-family: sans-serif;
+  margin-top: 2px;
+}
+
+.hud-box-text {
+  padding-left: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+
+.green-line {
+  border: none;
+  border-top: 2px solid var(--neon-green);
+  margin: 2px 0;
+}
+
+/* Central elements inside the Navbar */
+.hud-center-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-grow: 1;
+}
+
+.subtitle-small {
+  font-size: 1rem;
+  letter-spacing: 3px;
+  color: var(--cyan);
+  text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+}
+
+.nav-brand {
+  font-size: 4rem;
+  /* Reducido para encajar en el navbar */
+  margin: 0.5rem 0;
+}
+
+.sub-hud-nav {
+  font-size: 1rem;
+  letter-spacing: 2px;
+  color: var(--neon-green);
+}
+
+.nav-r18 {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  margin-left: 10px;
+}
+
+.btn-cyber {
+  background: rgba(0, 20, 5, 0.8);
+  color: var(--neon-green);
+  border: 2px solid var(--neon-green);
+  padding: 0.8rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0, 255, 102, 0.2);
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.btn-cyber:hover {
+  background: var(--neon-green);
+  color: var(--bg-color);
+  box-shadow: 0 0 25px var(--neon-green);
+}
+
+.bottom-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.hud-left {
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+}
+
+.hud-center-bottom {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.calling-text {
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  animation: blink 1.5s infinite;
+}
+
+.progress-bar {
+  width: 150px;
+  height: 12px;
+  border: 2px solid var(--neon-green);
+  padding: 2px;
+}
+
+.progress-fill {
+  width: 30%;
+  height: 100%;
+  background: var(--neon-green);
+  animation: load-bar 4s infinite;
+}
+
+.wk-logo {
+  border: 2px solid var(--cyan);
+  padding: 0.2rem 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--cyan);
+  background: rgba(0, 20, 30, 0.8);
+}
+
+.phone-text {
+  font-size: 0.7rem;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.wk-big {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+.kanji-small {
+  font-size: 0.7rem;
+  writing-mode: vertical-rl;
+}
+
+/* =========================================
+   4. CHROMATIC ABERRATION TEXT
+   ========================================= */
+.chromatic-aberration {
+  font-family: var(--font-display);
+  font-weight: 900;
+  color: var(--text-white);
+  letter-spacing: 5px;
+  position: relative;
+  text-transform: uppercase;
+  line-height: 1;
+  text-shadow:
+    -3px 0 0 var(--red),
+    3px 0 0 var(--cyan),
+    0 0 15px rgba(255, 255, 255, 0.4);
+  animation: hover-float 4s ease-in-out infinite;
+}
+
+/* Glitch Pseudo Elements */
+.chromatic-aberration::before,
+.chromatic-aberration::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.chromatic-aberration::before {
+  color: var(--cyan);
+  z-index: -1;
+  text-shadow: none;
+  animation: glitch-anim-1 3s infinite linear alternate-reverse;
+}
+
+.chromatic-aberration::after {
+  color: var(--red);
+  z-index: -2;
+  text-shadow: none;
+  animation: glitch-anim-2 2.5s infinite linear alternate-reverse;
+}
+
+.block-cursor {
+  display: inline-block;
+  width: 15px;
+  height: 1.2rem;
+  background: var(--neon-green);
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
+}
+
+/* =========================================
+   5. BENTO MENU OVERLAY (LIQUID GLASS)
+   ========================================= */
+#bento-menu, #about-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 5, 2, 0.75);
+  backdrop-filter: blur(20px);
+  /* Liquid Glass effect */
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 200;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+  overflow-y: auto;
+  /* Allow scroll inside menu if small screen */
+  padding-top: 180px;
+  /* Push content below the nav-hud */
+}
+
+#bento-menu.bento-activo, #about-menu.bento-activo {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  width: 90%;
+  max-width: 1000px;
+  padding: 2rem 0;
+}
+
+.liquid-glass {
+  background: linear-gradient(135deg, rgba(0, 255, 102, 0.1) 0%, rgba(0, 10, 5, 0.8) 100%);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow:
+    0 8px 32px 0 rgba(0, 0, 0, 0.5),
+    inset 0 0 20px rgba(0, 255, 102, 0.05);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+}
+
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0, 255, 102, 0.15) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+.liquid-glass:hover::before {
+  opacity: 1;
+}
+
+.liquid-glass:hover {
+  transform: translateY(-8px);
+  border-color: var(--neon-green);
+  box-shadow: 0 15px 40px rgba(0, 255, 102, 0.15), inset 0 0 30px rgba(0, 255, 102, 0.1);
+}
+
+.bento-destacado {
+  grid-column: span 2;
+}
+
+/* Tipografía dentro del Bento */
+.cyber-heading {
+  font-family: var(--font-display);
+  color: var(--text-white);
+  letter-spacing: 3px;
+  margin-bottom: 2rem;
+  font-size: 1.5rem;
+  text-shadow: 2px 0 var(--cyan), -2px 0 var(--red);
+  position: relative;
+  display: inline-block;
+}
+
+.bento-content p {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.data-row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dotted rgba(0, 255, 102, 0.3);
+  padding-bottom: 0.5rem;
+}
+
+.highlight {
+  color: #fff;
+  text-shadow: 0 0 8px #fff;
+  font-weight: bold;
+}
+
+.highlight-blink {
+  animation: blink 1s infinite;
+  color: var(--cyan);
+  font-weight: bold;
+  margin-top: 1rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* Leaderboard List */
+.leader-list {
+  list-style: none;
+}
+
+.leader-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid rgba(0, 255, 102, 0.2);
+  font-size: 1.1rem;
+}
+
+.rank {
+  color: var(--cyan);
+  font-weight: bold;
+}
+
+.pts {
+  color: var(--red);
+  text-shadow: 0 0 5px var(--red);
+}
+
+.reward-icon {
+  font-size: 4rem;
+}
+
+/* Forms */
+#formulario-registro {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--cyan);
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 1.2rem;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid var(--glass-border);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  outline: none;
+  transition: 0.3s;
+}
+
+.input-group input:focus {
+  background: rgba(0, 255, 102, 0.1);
+  border-color: var(--cyan);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+.input-group input::placeholder {
+  color: rgba(0, 255, 102, 0.3);
+}
+
+.btn-submit-cyber {
+  background: var(--neon-green);
+  color: var(--bg-color);
+  border: none;
+  padding: 1.5rem;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 20px var(--neon-green-dim);
+  transition: 0.3s;
+  margin-top: 1rem;
+}
+
+.btn-submit-cyber:hover {
+  background: var(--text-white);
+  box-shadow: 0 0 30px #fff;
+}
+
+/* =========================================
+   6. KEYFRAMES ANIMATIONS
+   ========================================= */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes load-bar {
+  0% {
+    width: 0%;
+  }
+
+  40% {
+    width: 70%;
+  }
+
+  60% {
+    width: 70%;
+  }
+
+  /* Pausa falsa de carga */
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes hover-float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes glitch-anim-1 {
+  0% {
+    clip-path: inset(20% 0 80% 0);
+    transform: translate(-3px, 1px);
+  }
+
+  20% {
+    clip-path: inset(60% 0 10% 0);
+    transform: translate(3px, -1px);
+  }
+
+  40% {
+    clip-path: inset(40% 0 50% 0);
+    transform: translate(-3px, 2px);
+  }
+
+  60% {
+    clip-path: inset(80% 0 5% 0);
+    transform: translate(3px, -2px);
+  }
+
+  80% {
+    clip-path: inset(10% 0 70% 0);
+    transform: translate(-1px, 1px);
+  }
+
+  100% {
+    clip-path: inset(30% 0 50% 0);
+    transform: translate(1px, -1px);
+  }
+}
+
+@keyframes glitch-anim-2 {
+  0% {
+    clip-path: inset(10% 0 60% 0);
+    transform: translate(3px, -1px);
+  }
+
+  20% {
+    clip-path: inset(30% 0 20% 0);
+    transform: translate(-3px, 1px);
+  }
+
+  40% {
+    clip-path: inset(70% 0 10% 0);
+    transform: translate(3px, -2px);
+  }
+
+  60% {
+    clip-path: inset(20% 0 50% 0);
+    transform: translate(-3px, 2px);
+  }
+
+  80% {
+    clip-path: inset(50% 0 30% 0);
+    transform: translate(1px, -1px);
+  }
+
+  100% {
+    clip-path: inset(5% 0 80% 0);
+    transform: translate(-1px, 1px);
+  }
+}
+
+/* =========================================
+   7. RESPONSIVE DESIGN
+   ========================================= */
+@media (max-width: 1024px) {
+  .nav-hud {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .nav-brand {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .terminal-frame {
+    padding: 1rem;
+    border-width: 1px;
+  }
+
+  .bento-grid {
+    grid-template-columns: 1fr;
+    padding: 1rem 0;
+    margin-top: 2rem;
+  }
+
+  .bento-destacado {
+    grid-column: span 1;
+  }
+
+  .hud-right {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+  }
+
+  .bottom-hud {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .hud-center-bottom {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .wk-logo {
+    align-self: flex-end;
+  }
+
+  /* Ajuste responsivo para el panel lateral */
+  .sidebar-glass {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    height: auto;
+    margin-top: 1rem;
+  }
+}
+
+/* =========================================
+   8. SIDEBAR CONSOLAS (RETRO TERMINAL)
+   ========================================= */
+.sidebar-glass {
+  position: absolute;
+  top: 180px;
+  /* Incrementado para bajar más el panel en la pantalla */
+  right: 2rem;
+  width: 320px;
+  /* Reducido de 380px a 320px */
+  max-height: calc(100% - 140px);
+  /* Para que no se salga por abajo, pero se ajuste al contenido */
+  background: rgba(0, 15, 5, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--neon-green-dim);
+  border-radius: 8px;
+  padding: 1.2rem;
+  /* Reducido de 1.5rem */
+  box-shadow: inset 0 0 15px rgba(0, 255, 102, 0.1), 0 0 15px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  /* Z-index menor que el navbar */
+  overflow-y: auto;
+  /* Para que haga scroll si la lista crece */
+}
+
+/* Pestañas Principales Estilo Retro Terminal */
+.retro-tabs {
+  list-style: none;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px dashed var(--neon-green-dim);
+  padding-bottom: 1rem;
+}
+
+.retro-tabs li {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  /* Reducido de 1.2rem */
+  color: var(--neon-green);
+  padding: 0.2rem 0.4rem;
+  /* Reducido */
+  margin-bottom: 0.2rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 1px;
+}
+
+.retro-tabs li:hover {
+  background: rgba(0, 255, 102, 0.2);
+}
+
+.retro-tabs li.active {
+  background: var(--neon-green);
+  color: #000;
+  /* Texto oscuro para invertir */
+  font-weight: bold;
+  box-shadow: 0 0 10px var(--neon-green);
+}
+
+/* Contenido de Marcas */
+.brands-container {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.brand-content {
+  display: none;
+  flex-direction: column;
+  height: 100%;
+  animation: fadeIn 0.3s ease;
+}
+
+.brand-content.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sub-pestañas de Consolas */
+.sub-tabs {
+  display: flex;
+  gap: 0.4rem;
+  /* Reducido */
+  margin-bottom: 0.8rem;
+  /* Reducido */
+}
+
+.sub-tab {
+  background: transparent;
+  color: var(--cyan);
+  border: 1px solid var(--cyan);
+  padding: 0.3rem 0.5rem;
+  /* Reducido */
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  /* Reducido */
+  cursor: pointer;
+  flex-grow: 1;
+  transition: 0.2s;
+}
+
+.sub-tab:hover {
+  background: rgba(0, 255, 255, 0.2);
+}
+
+.sub-tab.active {
+  background: var(--cyan);
+  color: #000;
+  box-shadow: 0 0 8px var(--cyan);
+}
+
+/* Listas de Juegos */
+.sub-content-container {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+/* Scrollbar para la lista */
+.sub-content-container::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sub-content-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sub-content-container::-webkit-scrollbar-thumb {
+  background: var(--neon-green-dim);
+}
+
+.sub-content {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.sub-content.active {
+  display: block;
+}
+
+.game-list {
+  list-style: none;
+}
+
+.game-list li {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  /* Reducido */
+  color: var(--text-white);
+  padding: 0.4rem 0;
+  /* Reducido */
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.game-list li::before {
+  content: '>';
+  color: var(--red);
+  margin-right: 8px;
+  font-weight: bold;
+}
+
+.game-list .year {
+  color: var(--neon-green);
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+/* =========================================
+   9. BENTO GRID DINÁMICO (JUEGOS CENTRAL)
+   ========================================= */
+.bento-games-wrapper {
+  width: 100%;
+  height: 100%;
+  padding: 2rem;
+  padding-top: 180px;
+  /* Distribuye el contenido hacia abajo, debajo del nav fijo */
+  padding-right: 360px;
+  /* Evita que choque con el sidebar */
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.bento-brand-container {
+  width: 100%;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.bento-brand-container.hidden {
+  opacity: 0;
+  visibility: hidden;
+  position: absolute;
+  pointer-events: none;
+}
+
+.bento-grid-console {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 900px;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.bento-grid-console.hidden {
+  opacity: 0;
+  visibility: hidden;
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Mecánica Click-to-Flip 3D */
+.card-container {
+  perspective: 1000px;
+  width: 100%;
+  height: 220px;
+  cursor: pointer;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+/* Tilt effect en hover (si no está girada) */
+.card-container:hover .card-inner:not(.is-flipped) {
+  transform: rotateX(2deg) rotateY(-4deg) scale(1.02);
+}
+
+.card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute !important; /* Fuerza absolute para no romper el 3D */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+
+/* Cristal Líquido Transparente */
+.bento-game-card {
+  /* Fondo casi totalmente transparente para ver el video claramente */
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+  backdrop-filter: blur(4px) saturate(120%);
+  -webkit-backdrop-filter: blur(4px) saturate(120%);
+  
+  /* Borde de luz para dar sensación de volumen 3D al vidrio */
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  
+  border-radius: 20px;
+  padding: 1.5rem;
+  
+  /* Sombra externa pesada, y sombra interna sutil teñida con el color de la consola */
+  box-shadow: 
+    0 12px 40px 0 rgba(0, 0, 0, 0.6),
+    inset 0 0 25px var(--theme-color-dim, rgba(0, 255, 102, 0.15));
+    
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto de destello de luz sobre la superficie del cristal */
+.bento-game-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -150%;
+  width: 60%; height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transform: skewX(-25deg);
+  animation: realGlassShine 7s infinite;
+  pointer-events: none;
+}
+
+@keyframes realGlassShine {
+  0% { left: -150%; }
+  25% { left: 200%; }
+  100% { left: 200%; }
+}
+
+.card-container:hover .bento-game-card {
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.7), 
+    inset 0 0 35px var(--theme-color-glow, rgba(0, 255, 102, 0.4));
+  border-top: 1px solid rgba(255, 255, 255, 0.6);
+  border-left: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.crt-text {
+  font-family: var(--font-mono);
+  color: var(--neon-green);
+  font-size: 0.85rem;
+  text-shadow: 0 0 8px rgba(0, 255, 102, 0.6);
+  line-height: 1.4;
+  letter-spacing: 1px;
+}
+
+/* Imagen Placeholder */
+.game-img-placeholder {
+  width: 100%;
+  height: 120px;
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px dashed var(--theme-color, var(--neon-green));
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  color: var(--theme-color, var(--neon-green));
+  opacity: 0.5;
+}
+
+.game-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--text-white);
+  margin-bottom: 0.3rem;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+.game-info .game-year {
+  font-size: 0.9rem;
+  color: var(--theme-color, var(--neon-green));
+  font-weight: bold;
+}
+
+/* Tematización por Consola usando CSS Variables */
+[data-theme="xbox"] {
+  --theme-color: #00ff66;
+  --theme-color-dim: rgba(0, 255, 102, 0.2);
+  --theme-color-glow: rgba(0, 255, 102, 0.4);
+}
+
+[data-theme="ps"] {
+  --theme-color: #0033ff;
+  /* Azul Eléctrico */
+  --theme-color-dim: rgba(0, 51, 255, 0.2);
+  --theme-color-glow: rgba(0, 51, 255, 0.4);
+}
+
+[data-theme="nin"] {
+  --theme-color: #ff0000;
+  /* Rojo Intenso */
+  --theme-color-dim: rgba(255, 0, 0, 0.2);
+  --theme-color-glow: rgba(255, 0, 0, 0.4);
+}
+
+[data-theme="pc"] {
+  --theme-color: #00ffff;
+  /* Cian */
+  --theme-color-dim: rgba(0, 255, 255, 0.2);
+  --theme-color-glow: rgba(0, 255, 255, 0.4);
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .bento-games-wrapper {
+    padding-right: 2rem;
+    /* Remove sidebar offset */
+    align-items: flex-start;
+  }
+}
+/* =========================================
+   10. MASCOTA NAV (COMPAÑERO ARCADE)
+   ========================================= */
+.nav-mascot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 120px;
+  margin-left: 2rem;
+  border-radius: 12px;
+  border: 2px solid var(--neon-green);
+  box-shadow: 0 0 10px var(--neon-green-dim), inset 0 0 8px rgba(0,0,0,0.8);
+  overflow: hidden;
+  animation: pulseMascot 2s infinite alternate;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.nav-mascot:hover {
+  transform: scale(1.1) rotate(-5deg);
+  box-shadow: 0 0 20px var(--neon-green);
+}
+
+.mascot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes pulseMascot {
+  0% { box-shadow: 0 0 10px var(--neon-green-dim), inset 0 0 8px rgba(0,0,0,0.8); }
+  100% { box-shadow: 0 0 20px var(--neon-green), inset 0 0 8px rgba(0,0,0,0.8); }
+}

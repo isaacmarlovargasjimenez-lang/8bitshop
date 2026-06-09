@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8-bits Arcade</title>
+    <link rel="stylesheet" href="diseno.css">
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <!-- CRT Effects Global Layer -->
+    <div class="crt-overlay"></div>
+    <div class="scanlines"></div>
+
+    <!-- Pantalla de Introducción (Fondo) -->
+    <div id="intro-screen">
+        <video id="intro-video"
+            src="Video_Game_Controller_Mascot_A_person_is_shown_from_the_chest_up_facing_glkamfSW.mp4" autoplay muted
+            playsinline loop></video>
+    </div>
+
+    <!-- Contenedor Principal (Marco de Terminal) -->
+    <div class="terminal-frame">
+
+        <!-- Top HUD con Glassmorphism -->
+        <nav class="nav-hud top-glass">
+            <div class="nav-mascot" title="Mascota del Arcade">
+                <img src="mascota.jpg" alt="Mascota" class="mascot-img">
+            </div>
+
+            <div class="hud-center-top">
+                <p class="subtitle-small">GRACIAS POR USAR</p>
+                <!-- Chromatic Aberration Text ajustado para navbar -->
+                <h1 class="nav-brand chromatic-aberration" data-text="8-bit Shop">8-bit Shop</h1>
+                <p class="sub-hud-nav">67 人工知能RC <span class="block-cursor"></span> <span class="nav-r18">(Only
+                        gamers)</span></p>
+            </div>
+
+            <div class="hud-right">
+                <button id="btn-hamburguesa" type="button" class="btn-cyber">
+                    <span class="btn-text">MENÚ / DATA</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Center Space: Ahora contendrá los Bento Grids de los juegos -->
+        <div class="hero-spacer">
+            <div class="bento-games-wrapper">
+                <!-- XBOX -->
+                <div id="bento-brand-xbox" class="bento-brand-container active" data-theme="xbox">
+                    <div id="bento-sub-xbox-orig" class="bento-grid-console active">
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Halo: Combat Evolved</h3>
+                                        <span class="game-year">2001</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Halo: Combat
+                                        Evolved.<br><br>Archivo maestro de terminal con detalles técnicos. //
+                                        TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Ninja Gaiden Black</h3>
+                                        <span class="game-year">2005</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Ninja Gaiden
+                                        Black.<br><br>Archivo maestro de terminal con detalles técnicos. // TRANSMISIÓN
+                                        SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Fable</h3>
+                                        <span class="game-year">2004</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Fable.<br><br>Archivo maestro de
+                                        terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Forza Motorsport</h3>
+                                        <span class="game-year">2005</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Forza Motorsport.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Star Wars: KOTOR</h3>
+                                        <span class="game-year">2003</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Star Wars: KOTOR.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="bento-sub-xbox-360" class="bento-grid-console hidden">
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Halo 3</h3>
+                                        <span class="game-year">2007</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Halo 3.<br><br>Archivo maestro
+                                        de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Gears of War</h3>
+                                        <span class="game-year">2006</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Gears of War.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Mass Effect</h3>
+                                        <span class="game-year">2007</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Mass Effect.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Alan Wake</h3>
+                                        <span class="game-year">2010</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Alan Wake.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Forza Horizon</h3>
+                                        <span class="game-year">2012</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Forza Horizon.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="bento-sub-xbox-one" class="bento-grid-console hidden">
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Forza Horizon 4</h3>
+                                        <span class="game-year">2018</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Forza Horizon 4.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Gears 5</h3>
+                                        <span class="game-year">2019</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Gears 5.<br><br>Archivo maestro
+                                        de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Halo Infinite</h3>
+                                        <span class="game-year">2021</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Halo Infinite.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Ori and the Will of the Wisps</h3>
+                                        <span class="game-year">2020</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Ori and the Will of the
+                                        Wisps.<br><br>Archivo maestro de terminal con detalles técnicos. // TRANSMISIÓN
+                                        SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Sea of Thieves</h3>
+                                        <span class="game-year">2018</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Sea of Thieves.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- PS -->
+                <div id="bento-brand-ps" class="bento-brand-container hidden" data-theme="ps">
+                    <div id="bento-sub-ps1" class="bento-grid-console active">
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Metal Gear Solid</h3>
+                                        <span class="game-year">1998</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Metal Gear Solid.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Final Fantasy VII</h3>
+                                        <span class="game-year">1997</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Final Fantasy
+                                        VII.<br><br>Archivo maestro de terminal con detalles técnicos. // TRANSMISIÓN
+                                        SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Resident Evil 2</h3>
+                                        <span class="game-year">1998</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Resident Evil 2.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Castlevania: SOTN</h3>
+                                        <span class="game-year">1997</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Castlevania:
+                                        SOTN.<br><br>Archivo maestro de terminal con detalles técnicos. // TRANSMISIÓN
+                                        SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Silent Hill</h3>
+                                        <span class="game-year">1999</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Silent Hill.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="bento-sub-ps2" class="bento-grid-console hidden">
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>GTA: San Andreas</h3>
+                                        <span class="game-year">2004</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de GTA: San Andreas.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Shadow of the Colossus</h3>
+                                        <span class="game-year">2005</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Shadow of the
+                                        Colossus.<br><br>Archivo maestro de terminal con detalles técnicos. //
+                                        TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Metal Gear Solid 3</h3>
+                                        <span class="game-year">2004</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Metal Gear Solid
+                                        3.<br><br>Archivo maestro de terminal con detalles técnicos. // TRANSMISIÓN
+                                        SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>God of War II</h3>
+                                        <span class="game-year">2007</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de God of War II.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Silent Hill 2</h3>
+                                        <span class="game-year">2001</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Silent Hill 2.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="bento-sub-ps34" class="bento-grid-console hidden">
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>The Last of Us</h3>
+                                        <span class="game-year">2013</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de The Last of Us.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Bloodborne</h3>
+                                        <span class="game-year">2015</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Bloodborne.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>God of War</h3>
+                                        <span class="game-year">2018</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de God of War.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Uncharted 4</h3>
+                                        <span class="game-year">2016</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Uncharted 4.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Persona 5</h3>
+                                        <span class="game-year">2016</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Persona 5.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- NIN -->
+                <div id="bento-brand-nin" class="bento-brand-container hidden" data-theme="nin">
+                    <div id="bento-sub-nin-retro" class="bento-grid-console active">
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Super Mario 64</h3>
+                                        <span class="game-year">1996</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Super Mario 64.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Zelda: Ocarina of Time</h3>
+                                        <span class="game-year">1998</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Zelda: Ocarina of
+                                        Time.<br><br>Archivo maestro de terminal con detalles técnicos. // TRANSMISIÓN
+                                        SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Super Metroid</h3>
+                                        <span class="game-year">1994</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Super Metroid.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Chrono Trigger</h3>
+                                        <span class="game-year">1995</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Chrono Trigger.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>EarthBound</h3>
+                                        <span class="game-year">1994</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de EarthBound.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="bento-sub-nin-gc" class="bento-grid-console hidden">
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Super Smash Bros. Melee</h3>
+                                        <span class="game-year">2001</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Super Smash Bros.
+                                        Melee.<br><br>Archivo maestro de terminal con detalles técnicos. // TRANSMISIÓN
+                                        SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Metroid Prime</h3>
+                                        <span class="game-year">2002</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Metroid Prime.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Zelda: Wind Waker</h3>
+                                        <span class="game-year">2002</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Zelda: Wind
+                                        Waker.<br><br>Archivo maestro de terminal con detalles técnicos. // TRANSMISIÓN
+                                        SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Super Mario Galaxy</h3>
+                                        <span class="game-year">2007</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Super Mario
+                                        Galaxy.<br><br>Archivo maestro de terminal con detalles técnicos. // TRANSMISIÓN
+                                        SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Resident Evil 4</h3>
+                                        <span class="game-year">2005</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Resident Evil 4.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="bento-sub-nin-switch" class="bento-grid-console hidden">
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Zelda: Breath of the Wild</h3>
+                                        <span class="game-year">2017</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Zelda: Breath of the
+                                        Wild.<br><br>Archivo maestro de terminal con detalles técnicos. // TRANSMISIÓN
+                                        SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Super Mario Odyssey</h3>
+                                        <span class="game-year">2017</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Super Mario
+                                        Odyssey.<br><br>Archivo maestro de terminal con detalles técnicos. //
+                                        TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Super Smash Bros. Ultimate</h3>
+                                        <span class="game-year">2018</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Super Smash Bros.
+                                        Ultimate.<br><br>Archivo maestro de terminal con detalles técnicos. //
+                                        TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Animal Crossing: NH</h3>
+                                        <span class="game-year">2020</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Animal Crossing:
+                                        NH.<br><br>Archivo maestro de terminal con detalles técnicos. // TRANSMISIÓN
+                                        SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Metroid Dread</h3>
+                                        <span class="game-year">2021</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Metroid Dread.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- PC -->
+                <div id="bento-brand-pc" class="bento-brand-container hidden" data-theme="pc">
+                    <div id="bento-sub-pc-classic" class="bento-grid-console active">
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Half-Life</h3>
+                                        <span class="game-year">1998</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Half-Life.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Deus Ex</h3>
+                                        <span class="game-year">2000</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Deus Ex.<br><br>Archivo maestro
+                                        de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>StarCraft</h3>
+                                        <span class="game-year">1998</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de StarCraft.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Diablo II</h3>
+                                        <span class="game-year">2000</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Diablo II.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Fallout 2</h3>
+                                        <span class="game-year">1998</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Fallout 2.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="bento-sub-pc-steam" class="bento-grid-console hidden">
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Portal 2</h3>
+                                        <span class="game-year">2011</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Portal 2.<br><br>Archivo maestro
+                                        de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>The Witcher 3</h3>
+                                        <span class="game-year">2015</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de The Witcher 3.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Cyberpunk 2077</h3>
+                                        <span class="game-year">2020</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Cyberpunk 2077.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Hades</h3>
+                                        <span class="game-year">2020</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Hades.<br><br>Archivo maestro de
+                                        terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-inner">
+                                <div class="card-front bento-game-card">
+                                    <div class="game-img-placeholder">IMG</div>
+                                    <div class="game-info">
+                                        <h3>Baldur's Gate 3</h3>
+                                        <span class="game-year">2023</span>
+                                    </div>
+                                </div>
+                                <div class="card-back bento-game-card">
+                                    <p class="crt-text">Sinopsis táctica clasificada de Baldur's Gate 3.<br><br>Archivo
+                                        maestro de terminal con detalles técnicos. // TRANSMISIÓN SEGURA //</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Lateral Derecho (Consolas) -->
+        <aside class="sidebar-glass">
+            <!-- Pestañas principales (Estilo Terminal Retro) -->
+            <ul class="retro-tabs" id="main-tabs">
+                <li class="active" data-target="brand-xbox">[0] XBOX</li>
+                <li data-target="brand-ps">[1] PLAYSTATION</li>
+                <li data-target="brand-nin">[2] NINTENDO</li>
+                <li data-target="brand-pc">[3] PC</li>
+            </ul>
+
+            <!-- Contenido de las marcas -->
+            <div class="brands-container">
+                <!-- XBOX -->
+                <div id="brand-xbox" class="brand-content active">
+                    <div class="sub-tabs">
+                        <button class="sub-tab active" data-target="xbox-orig">XBOX OG</button>
+                        <button class="sub-tab" data-target="xbox-360">X360</button>
+                        <button class="sub-tab" data-target="xbox-one">ONE/SERIES</button>
+                    </div>
+                    <div class="sub-content-container">
+                        <div id="xbox-orig" class="sub-content active">
+                            <ul class="game-list">
+                                <li>Halo: Combat Evolved <span class="year">(2001)</span></li>
+                                <li>Ninja Gaiden Black <span class="year">(2005)</span></li>
+                                <li>Fable <span class="year">(2004)</span></li>
+                                <li>Forza Motorsport <span class="year">(2005)</span></li>
+                                <li>Star Wars: KOTOR <span class="year">(2003)</span></li>
+                            </ul>
+                        </div>
+                        <div id="xbox-360" class="sub-content">
+                            <ul class="game-list">
+                                <li>Halo 3 <span class="year">(2007)</span></li>
+                                <li>Gears of War <span class="year">(2006)</span></li>
+                                <li>Mass Effect <span class="year">(2007)</span></li>
+                                <li>Alan Wake <span class="year">(2010)</span></li>
+                                <li>Forza Horizon <span class="year">(2012)</span></li>
+                            </ul>
+                        </div>
+                        <div id="xbox-one" class="sub-content">
+                            <ul class="game-list">
+                                <li>Forza Horizon 4 <span class="year">(2018)</span></li>
+                                <li>Gears 5 <span class="year">(2019)</span></li>
+                                <li>Halo Infinite <span class="year">(2021)</span></li>
+                                <li>Ori and the Will of the Wisps <span class="year">(2020)</span></li>
+                                <li>Sea of Thieves <span class="year">(2018)</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PLAYSTATION -->
+                <div id="brand-ps" class="brand-content">
+                    <div class="sub-tabs">
+                        <button class="sub-tab active" data-target="ps1">PS1</button>
+                        <button class="sub-tab" data-target="ps2">PS2</button>
+                        <button class="sub-tab" data-target="ps34">PS3/PS4</button>
+                    </div>
+                    <div class="sub-content-container">
+                        <div id="ps1" class="sub-content active">
+                            <ul class="game-list">
+                                <li>Metal Gear Solid <span class="year">(1998)</span></li>
+                                <li>Final Fantasy VII <span class="year">(1997)</span></li>
+                                <li>Resident Evil 2 <span class="year">(1998)</span></li>
+                                <li>Castlevania: SOTN <span class="year">(1997)</span></li>
+                                <li>Silent Hill <span class="year">(1999)</span></li>
+                            </ul>
+                        </div>
+                        <div id="ps2" class="sub-content">
+                            <ul class="game-list">
+                                <li>GTA: San Andreas <span class="year">(2004)</span></li>
+                                <li>Shadow of the Colossus <span class="year">(2005)</span></li>
+                                <li>Metal Gear Solid 3 <span class="year">(2004)</span></li>
+                                <li>God of War II <span class="year">(2007)</span></li>
+                                <li>Silent Hill 2 <span class="year">(2001)</span></li>
+                            </ul>
+                        </div>
+                        <div id="ps34" class="sub-content">
+                            <ul class="game-list">
+                                <li>The Last of Us <span class="year">(2013)</span></li>
+                                <li>Bloodborne <span class="year">(2015)</span></li>
+                                <li>God of War <span class="year">(2018)</span></li>
+                                <li>Uncharted 4 <span class="year">(2016)</span></li>
+                                <li>Persona 5 <span class="year">(2016)</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NINTENDO -->
+                <div id="brand-nin" class="brand-content">
+                    <div class="sub-tabs">
+                        <button class="sub-tab active" data-target="nin-retro">SNES/N64</button>
+                        <button class="sub-tab" data-target="nin-gc">GC/WII</button>
+                        <button class="sub-tab" data-target="nin-switch">SWITCH</button>
+                    </div>
+                    <div class="sub-content-container">
+                        <div id="nin-retro" class="sub-content active">
+                            <ul class="game-list">
+                                <li>Super Mario 64 <span class="year">(1996)</span></li>
+                                <li>Zelda: Ocarina of Time <span class="year">(1998)</span></li>
+                                <li>Super Metroid <span class="year">(1994)</span></li>
+                                <li>Chrono Trigger <span class="year">(1995)</span></li>
+                                <li>EarthBound <span class="year">(1994)</span></li>
+                            </ul>
+                        </div>
+                        <div id="nin-gc" class="sub-content">
+                            <ul class="game-list">
+                                <li>Super Smash Bros. Melee <span class="year">(2001)</span></li>
+                                <li>Metroid Prime <span class="year">(2002)</span></li>
+                                <li>Zelda: Wind Waker <span class="year">(2002)</span></li>
+                                <li>Super Mario Galaxy <span class="year">(2007)</span></li>
+                                <li>Resident Evil 4 <span class="year">(2005)</span></li>
+                            </ul>
+                        </div>
+                        <div id="nin-switch" class="sub-content">
+                            <ul class="game-list">
+                                <li>Zelda: Breath of the Wild <span class="year">(2017)</span></li>
+                                <li>Super Mario Odyssey <span class="year">(2017)</span></li>
+                                <li>Super Smash Bros. Ultimate <span class="year">(2018)</span></li>
+                                <li>Animal Crossing: NH <span class="year">(2020)</span></li>
+                                <li>Metroid Dread <span class="year">(2021)</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PC -->
+                <div id="brand-pc" class="brand-content">
+                    <div class="sub-tabs">
+                        <button class="sub-tab active" data-target="pc-classic">CLÁSICOS</button>
+                        <button class="sub-tab" data-target="pc-steam">STEAM/MODERN</button>
+                    </div>
+                    <div class="sub-content-container">
+                        <div id="pc-classic" class="sub-content active">
+                            <ul class="game-list">
+                                <li>Half-Life <span class="year">(1998)</span></li>
+                                <li>Deus Ex <span class="year">(2000)</span></li>
+                                <li>StarCraft <span class="year">(1998)</span></li>
+                                <li>Diablo II <span class="year">(2000)</span></li>
+                                <li>Fallout 2 <span class="year">(1998)</span></li>
+                            </ul>
+                        </div>
+                        <div id="pc-steam" class="sub-content">
+                            <ul class="game-list">
+                                <li>Portal 2 <span class="year">(2011)</span></li>
+                                <li>The Witcher 3 <span class="year">(2015)</span></li>
+                                <li>Cyberpunk 2077 <span class="year">(2020)</span></li>
+                                <li>Hades <span class="year">(2020)</span></li>
+                                <li>Baldur's Gate 3 <span class="year">(2023)</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Bottom HUD -->
+        <div class="bottom-hud">
+            <div class="hud-left">日本製1984年</div>
+
+            <div class="hud-center-bottom">
+                <span class="calling-text">Cargando...</span>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menú Acerca de Nosotros Overlay (Modal Full Screen Liquid Glass) -->
+    <div id="about-menu" class="bento-oculto">
+        <div class="bento-grid">
+            <!-- Tarjeta 1: Información -->
+            <div class="bento-item bento-destacado liquid-glass">
+                <h2 class="cyber-heading" data-text="NUESTRA HISTORIA">ACERCA DE NOSOTROS</h2>
+                <div class="bento-content">
+                    <p class="crt-text">Nos dedicamos a vender juegos sin DRM y a un precio justo para latinoamerica.
+                    </p>
+                    <br>
+                    <p class="crt-text">Creado por Alan Alfonso, Ruben Eduardo, Ashtar Raul, Roberto Carlos, Marco
+                        Aurelio y Marlo Isaac.</p>
+                </div>
+            </div>
+            <!-- Tarjeta 2: Misión -->
+            <div class="bento-item liquid-glass">
+                <h2 class="cyber-heading" data-text="MISIÓN">MISIÓN</h2>
+                <div class="bento-content">
+                    <p class="crt-text">Somos una empresa mexicana con valores que se dedica a la contribucion y al
+                        apoyo de campañas como stop killing games.
+                    </p>
+                </div>
+            </div>
+            <!-- Tarjeta 3: Contacto -->
+            <div class="bento-item liquid-glass">
+                <h2 class="cyber-heading" data-text="CONTACTO">CONTACTO</h2>
+                <div class="bento-content">
+                    <p class="data-row"><span>IG</span> <span>nuestro instagram</span></p>
+                    <p class="data-row"><span>STATUS</span> <span class="highlight">ACTIVO</span></p>
+                </div>
+            </div>
+            <!-- Tarjeta 4: Versión -->
+            <div class="bento-item liquid-glass">
+                <h2 class="cyber-heading" data-text="SISTEMA">SISTEMA</h2>
+                <div class="bento-content text-center">
+                    <p class="highlight-blink">v6.7</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menú Bento Overlay (Modal Full Screen Liquid Glass) -->
+    <div id="bento-menu" class="bento-oculto">
+        <div class="bento-grid">
+
+            <!-- Tarjeta 1: Formulario de Registro -->
+            <div class="bento-item bento-destacado liquid-glass">
+                <h2 class="cyber-heading" data-text="ÚNETE AL CLAN">ÚNETE</h2>
+                <form id="formulario-registro">
+                    <div class="input-group">
+                        <label for="nombre_completo">> USERNAME</label>
+                        <input type="text" id="nombre_completo" placeholder="TU GAMERTAG" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="telefono_whatsapp">> DISCORD_ID</label>
+                        <input type="tel" id="telefono_whatsapp" placeholder="TU DISCORD ID" required>
+                    </div>
+
+                    <input type="hidden" id="id_sucursal" value="1">
+                    <button type="submit" class="btn-submit-cyber">
+                        <span class="btn-text">CONECTAR AL SERVIDOR</span>
+                    </button>
+                </form>
+                <div id="mensaje-feedback"></div>
+            </div>
+
+            <!-- Tarjeta 2: Servidores -->
+            <div class="bento-item liquid-glass">
+                <h2 class="cyber-heading" data-text="SERVIDORES">SERVIDORES</h2>
+                <div class="bento-content">
+                    <p class="data-row"><span>REGION</span> <span>LATAM-N</span></p>
+                    <p class="data-row"><span>STATUS</span> <span class="highlight">ONLINE</span></p>
+                    <p class="data-row"><span>PING</span> <span class="highlight">18ms</span></p>
+                </div>
+            </div>
+
+            <!-- Tarjeta 3: Leaderboard -->
+            <div class="bento-item liquid-glass">
+                <h2 class="cyber-heading" data-text="LEADERBOARD">LEADERBOARD</h2>
+                <div class="bento-content">
+                    <ol class="leader-list">
+                        <li><span class="rank">#1</span> VoidRunner <span class="pts">10,450</span></li>
+                        <li><span class="rank">#2</span> CyberGhost <span class="pts">9,820</span></li>
+                        <li><span class="rank">#3</span> NullSec <span class="pts">8,100</span></li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Tarjeta 4: Recompensas -->
+            <div class="bento-item liquid-glass">
+                <h2 class="cyber-heading" data-text="RECOMPENSAS">RECOMPENSAS</h2>
+                <div class="bento-content text-center">
+                    <div class="reward-icon glitch-fast">XD</div>
+                    <p style="margin-top:1rem;">texto-sin-definir</p>
+                    <p class="highlight-blink">-> DESBLOQUEADO</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="funcionalidad.js"></script>
+</body>
+
+</html>
